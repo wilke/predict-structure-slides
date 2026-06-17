@@ -270,6 +270,8 @@
     letter-spacing: 0.08em;
   }
   .small { font-size: 16px; color: var(--muted); }
+  .slide .dense table.matrix { font-size: 13px; margin-top: 6px; }
+  .slide .dense table.matrix th, .slide .dense table.matrix td { padding: 4px 9px; }
   .kbd {
     font-family: var(--mono);
     font-size: 13px;
@@ -611,6 +613,7 @@ TTCCPSIVARSNFNVCRLPGTPEALCATYTGCIIIPGATCPGDYAN</code></pre>
 <section class="slide">
 <h3>Reading the result</h3>
 <h1>Confidence says the fold is right</h1>
+<p class="lede">Two numbers carry it: <b>pLDDT</b> — per-residue confidence (0–100, predicted lDDT); <b>pTM</b> — whole-fold confidence (0–1, predicted TM-score).</p>
 <pre><code>{ "tool": "esmfold", "plddt_mean": 87.4,
   "plddt_min": 71.2, "ptm": 0.81, "model_confidence": 0.83 }</code></pre>
 <ul><li><code>plddt_mean 87.4</code> — high confidence across the whole 46-residue chain.</li><li><code>plddt_min 71.2</code> — even the worst residue is in the "confident" band; no disordered tails.</li><li><code>ptm 0.81</code> — the overall fold is almost certainly correct.</li></ul>
@@ -738,10 +741,17 @@ TTCCPSIVARSNFNVCRLPGTPEALCATYTGCIIIPGATCPGDYAN</code></pre>
 </section>
 
 <section class="slide">
-<h3>Appendix · key terms</h3>
-<h1>Glossary</h1>
-<div class="two-col"><div class="col"><h4>Metrics &amp; formats</h4><ul><li><b>pLDDT / pTM / ipTM</b> — per-residue / global / interface confidence</li><li><b>PAE</b> — relative-position error map</li><li><b>DockQ</b> — complex docking quality</li><li><b>CCD</b> — ligand codes (ATP, NAG…)</li><li><b>A3M · .pqt · mmCIF</b> — MSA / coordinate file formats</li></ul></div><div class="col"><h4>Models &amp; infrastructure</h4><ul><li><b>MSA</b> — multiple sequence alignment</li><li><b>PLM</b> — protein language model (ESM / ESMC)</li><li><b>AF3-class</b> — AlphaFold-3-style diffusion models</li><li><b>CWL · JSON-RPC</b> — workflow language / job-submit protocol</li><li><b>SLURM · BV-BRC</b> — HPC scheduler / the bioinformatics resource centre</li></ul></div></div>
-<p><i>Full acronym list: <code>presentation/glossary.md</code>.</i></p>
+<h3>Appendix · glossary (1/2)</h3>
+<h1>Glossary — metrics, formats &amp; data</h1>
+<div class="dense"><table class="matrix"><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td><b>pLDDT</b></td><td>per-residue confidence, 0–100 (predicted lDDT); <code>_mean</code> = chain average, <code>_min</code> = worst residue</td></tr><tr><td><b>pTM / ipTM</b></td><td>global / interface fold confidence, 0–1 (predicted TM-score)</td></tr><tr><td><b>PAE</b></td><td>predicted aligned error — confidence in <i>relative</i> positions (Å)</td></tr><tr><td><b>TM-score / TM-align</b></td><td>fold-similarity score 0–1 / the tool that computes it</td></tr><tr><td><b>DockQ · RMSD · PPI</b></td><td>complex-docking quality · root-mean-square deviation · protein–protein interaction</td></tr><tr><td><b>FEP+ · PoseBusters · CAMEO</b></td><td>affinity benchmark · ligand-pose validity · rolling accuracy benchmark</td></tr><tr><td><b>CASP (14)</b></td><td>Critical Assessment of Structure Prediction (round 14, 2020)</td></tr><tr><td><b>MSA</b></td><td>multiple sequence alignment</td></tr><tr><td><b>FASTA · A3M · .sto · .pqt</b></td><td>sequence / alignment file formats</td></tr><tr><td><b>PDB · mmCIF</b></td><td>atomic-coordinate formats (legacy / modern)</td></tr><tr><td><b>CCD · SMILES</b></td><td>ligand codes / text encoding of a molecule</td></tr><tr><td><b>UniRef · MGnify · BFD · ColabFoldDB</b></td><td>sequence databases searched to build an MSA</td></tr><tr><td><b>CATH · SCOP · RCSB</b></td><td>fold-classification databases / operator of the PDB</td></tr></tbody></table></div>
+<div class="footer"><span>BV-BRC · Protein Structure Prediction</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide">
+<h3>Appendix · glossary (2/2)</h3>
+<h1>Glossary — models, biology &amp; infrastructure</h1>
+<div class="dense"><table class="matrix"><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td><b>PLM / LM</b></td><td>protein language model / language model</td></tr><tr><td><b>ESM · ESM-2 · ESMC</b></td><td>Evolutionary-Scale Modeling protein language models</td></tr><tr><td><b>ESMFold / ESMFold2</b></td><td>structure predictors built on ESM</td></tr><tr><td><b>AF2 · AF3 · AF3-class</b></td><td>AlphaFold 2 / 3 / the AF3-style diffusion family</td></tr><tr><td><b>ColabFold · MMseqs2</b></td><td>fast MSA service / its search engine</td></tr><tr><td><b>MD · cryo-EM</b></td><td>molecular dynamics / cryo-electron microscopy</td></tr><tr><td><b>DNA · RNA · ORF</b></td><td>nucleic acids / open reading frame</td></tr><tr><td><b>RISC · Hsp70 / Ssb</b></td><td>RNA-induced silencing complex / chaperone (yeast Hsp70)</td></tr><tr><td><b>EGFR · RIPK3 · IDR</b></td><td>growth-factor receptor / kinase / intrinsically disordered region</td></tr><tr><td><b>GPU · CPU · H200</b></td><td>processors / NVIDIA datacentre GPU</td></tr><tr><td><b>SLURM · CWL</b></td><td>HPC job scheduler / Common Workflow Language</td></tr><tr><td><b>CLI · API · JSON-RPC · YAML · UI</b></td><td>command line / app interface / RPC protocol / config / user interface</td></tr><tr><td><b>BV-BRC · CEPI-dxkb</b></td><td>Bacterial &amp; Viral Bioinformatics Resource Center / the engineering org</td></tr><tr><td><b>MIT · CC BY-NC</b></td><td>permissive software licence / non-commercial Creative Commons licence</td></tr></tbody></table></div>
+<p><i>Full reference: <code>presentation/glossary.md</code>.</i></p>
 <div class="footer"><span>BV-BRC · Protein Structure Prediction</span><div class="progress"><div></div></div><span class="counter"></span></div>
 </section>
 

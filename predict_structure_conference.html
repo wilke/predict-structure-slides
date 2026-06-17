@@ -270,6 +270,8 @@
     letter-spacing: 0.08em;
   }
   .small { font-size: 16px; color: var(--muted); }
+  .slide .dense table.matrix { font-size: 13px; margin-top: 6px; }
+  .slide .dense table.matrix th, .slide .dense table.matrix td { padding: 4px 9px; }
   .kbd {
     font-family: var(--mono);
     font-size: 13px;
@@ -517,6 +519,7 @@ TTCCPSIVARSNFNVCRLPGTPEALCATYTGCIIIPGATCPGDYAN</code></pre>
 <section class="slide">
 <h3>Reading the result</h3>
 <h1>Confidence says the fold is right</h1>
+<p class="lede">Two numbers carry it: <b>pLDDT</b> — per-residue confidence (0–100, predicted lDDT); <b>pTM</b> — whole-fold confidence (0–1, predicted TM-score).</p>
 <pre><code>{ "tool": "esmfold", "plddt_mean": 87.4,
   "plddt_min": 71.2, "ptm": 0.81, "model_confidence": 0.83 }</code></pre>
 <ul><li><code>plddt_mean 87.4</code> — high confidence across the whole 46-residue chain.</li><li><code>plddt_min 71.2</code> — even the worst residue is in the "confident" band; no disordered tails.</li><li><code>ptm 0.81</code> — the overall fold is almost certainly correct.</li></ul>
