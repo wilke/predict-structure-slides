@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaccine design — Scientists</title>
+<style>
+  :root {
+    --bg: #fbfaf6;
+    --ink: #1c1c1c;
+    --muted: #5b5b5b;
+    --accent: #b8410f;
+    --accent-soft: #e8d8c4;
+    --rule: #d6cfbf;
+    --code-bg: #f1ece1;
+    --code-ink: #1c1c1c;
+    --serif: "Iowan Old Style", "Palatino Linotype", "URW Palladio L", Palatino, Georgia, serif;
+    --sans: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: "JetBrains Mono", "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--serif); }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  #deck {
+    position: relative;
+    width: min(96vw, 1180px);
+    aspect-ratio: 16 / 10;
+    max-height: 92vh;
+    background: var(--bg);
+    box-shadow: 0 1px 0 var(--rule);
+    overflow: hidden;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 56px 72px 72px;
+    display: none;
+    flex-direction: column;
+    overflow: auto;
+  }
+  .slide.active { display: flex; }
+  .slide h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 44px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+  .slide h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 1.2;
+    margin: 0 0 6px;
+  }
+  .slide h3 {
+    font-family: var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0 0 18px;
+  }
+  .slide p, .slide li { font-size: 21px; line-height: 1.45; }
+  .slide ul, .slide ol { padding-left: 1.2em; margin: 0.4em 0 0.6em; }
+  .slide li { margin: 0.25em 0; }
+  .slide code {
+    font-family: var(--mono);
+    font-size: 0.92em;
+    background: var(--code-bg);
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+  .slide pre {
+    font-family: var(--mono);
+    background: var(--code-bg);
+    color: var(--code-ink);
+    padding: 16px 20px;
+    border-radius: 4px;
+    font-size: 15.5px;
+    line-height: 1.45;
+    overflow: auto;
+    margin: 8px 0;
+    border-left: 3px solid var(--accent);
+  }
+  .slide pre code { background: transparent; padding: 0; font-size: inherit; }
+  .slide .lede { font-size: 24px; color: var(--muted); margin-top: 0; }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 8px;
+  }
+  .two-col .col h4 {
+    font-family: var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 11px;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 18px;
+    line-height: 1.45;
+  }
+  .section-divider { background: var(--ink); color: var(--bg); }
+  .section-divider .kicker {
+    font-family: var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 13px;
+    color: var(--accent-soft);
+  }
+  .section-divider h1 { color: var(--bg); font-size: 64px; }
+  .title-slide {
+    justify-content: center;
+    background: var(--bg);
+  }
+  .title-slide .kicker {
+    font-family: var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  .title-slide h1 { font-size: 64px; line-height: 1.05; max-width: 18ch; }
+  .title-slide .sub { font-size: 22px; color: var(--muted); margin-top: 18px; max-width: 56ch; }
+  .footer {
+    position: absolute;
+    bottom: 18px;
+    left: 72px;
+    right: 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: var(--sans);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+  .footer .progress {
+    flex: 1;
+    height: 2px;
+    background: var(--rule);
+    margin: 0 18px;
+    align-self: center;
+    position: relative;
+  }
+  .footer .progress > div {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: var(--accent);
+    width: 0%;
+    transition: width 200ms ease;
+  }
+  .nav {
+    position: fixed;
+    bottom: 14px;
+    right: 18px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    z-index: 10;
+  }
+  .nav button {
+    font-family: var(--sans);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 6px 10px;
+    background: var(--bg);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    cursor: pointer;
+  }
+  .nav button:hover { background: var(--accent-soft); }
+  .nav button.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .nav input.jump-to {
+    font-family: var(--mono);
+    font-size: 12px;
+    width: 56px;
+    padding: 5px 8px;
+    border: 1px solid var(--rule);
+    background: var(--bg);
+    color: var(--ink);
+    text-align: center;
+  }
+  .nav input.jump-to:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .nav .nav-label {
+    font-family: var(--sans);
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-right: 2px;
+  }
+  #help-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 28, 28, 0.85);
+    color: var(--bg);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    font-family: var(--sans);
+  }
+  #help-overlay.show { display: flex; }
+  #help-overlay .panel {
+    background: var(--ink);
+    border: 1px solid var(--accent);
+    padding: 28px 36px;
+    max-width: 520px;
+    color: var(--bg);
+  }
+  #help-overlay h2 {
+    font-family: var(--serif);
+    margin: 0 0 14px;
+    color: var(--accent-soft);
+  }
+  #help-overlay table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  #help-overlay td { padding: 4px 0; vertical-align: top; }
+  #help-overlay td:first-child { color: var(--accent-soft); padding-right: 16px; white-space: nowrap; font-family: var(--mono); }
+  #help-overlay .close-hint { margin-top: 14px; font-size: 11px; color: var(--accent-soft); text-transform: uppercase; letter-spacing: 0.1em; }
+  .badge {
+    display: inline-block;
+    font-family: var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 10px;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 2px 8px;
+    border-radius: 2px;
+    vertical-align: middle;
+    margin-right: 8px;
+  }
+  table.matrix {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 8px;
+    font-size: 17px;
+  }
+  table.matrix th, table.matrix td {
+    border: 1px solid var(--rule);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.matrix th {
+    background: var(--code-bg);
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .small { font-size: 16px; color: var(--muted); }
+  .kbd {
+    font-family: var(--mono);
+    font-size: 13px;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-bottom-width: 2px;
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+  .notes { display: none; }
+  .slide figure.fig { margin: 12px auto; text-align: center; }
+  .slide figure.fig img {
+    max-width: 100%;
+    max-height: 260px;
+    border-radius: 4px;
+    box-shadow: 0 1px 6px rgba(28, 28, 28, 0.14);
+  }
+  .slide figure.fig figcaption {
+    font-family: var(--sans);
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--muted);
+    margin-top: 8px;
+    max-width: 70ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .panels { display: grid; gap: 10px 28px; margin-top: 10px; align-items: start; }
+  .panels .panel { text-align: center; min-width: 0; }
+  .panels .panel h4 {
+    font-family: var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0 0 8px;
+  }
+  .panels .panel figure.fig { margin: 0; }
+  .panels .panel figure.fig img {
+    max-height: 132px;
+    max-width: 100%;
+    box-shadow: 0 1px 5px rgba(28, 28, 28, 0.12);
+  }
+  .panels .panel p { font-size: 14px; line-height: 1.35; color: var(--muted); margin: 8px 0 0; }
+  .panels .panel code { font-size: 11px; overflow-wrap: anywhere; word-break: break-word; white-space: normal; }
+  .imgrow { display: flex; gap: 28px; justify-content: center; align-items: flex-start; margin-top: 10px; }
+  .imgrow figure.fig { margin: 0; }
+  .imgrow figure.fig img { max-height: 230px; max-width: 100%; }
+  .panels .panel .imgrow figure.fig img { max-height: 140px; }
+  .imgrow figure.fig figcaption { font-size: 12px; margin-top: 6px; max-width: 26ch; }
+  @media (max-width: 800px) {
+    .slide { padding: 32px 28px 56px; }
+    .slide h1 { font-size: 32px; }
+    .slide h2 { font-size: 24px; }
+    .slide p, .slide li { font-size: 17px; }
+    .two-col { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div id="deck">
+<section class="slide title-slide">
+<div class="kicker">BV-BRC · structure tools for vaccine design</div>
+<h1>Two prolines and a pandemic</h1>
+<p class="sub" style="font-size:28px;color:var(--ink);margin-top:8px;margin-bottom:18px;">How protein-structure tools design a vaccine antigen — and where they can't yet.</p>
+<p class="sub">predict-structure · stabiliNNator · vaxpipe — and an honest map of the gaps.</p>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide">
+<h3>Cold open</h3>
+<h1>It started with two prolines</h1>
+<p class="lede">The single most consequential structural idea in modern vaccinology is small enough to fit on one slide.</p>
+<ul><li>Viral fusion proteins are <b>metastable</b> — they spring from a <b>prefusion</b> shape to a postfusion one.</li><li>The prefusion shape displays the best <b>neutralizing</b> epitopes.</li><li>Two <b>proline</b> substitutions ("2P") locked the SARS-CoV-2 spike prefusion — the basis of the first COVID vaccines.</li></ul>
+<div class="callout"><p>Lock the right shape and you have an immunogen. That move — proline and disulfide stabilization — is exactly what one of these tools now proposes automatically.</p></div>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide">
+<h3>Why now</h3>
+<h1>Structure-first, against the clock</h1>
+<p class="lede">The "100 Days Mission": when the next pathogen emerges, go from sequence to a candidate immunogen <i>fast</i> — before the first animal is immunized.</p>
+<ul><li>Structure tells you which surfaces are exposed, conserved, and worth presenting to the immune system.</li><li>The folding revolution made antigen structure a <b>commodity</b> — so the bottleneck moves to <i>design</i> and <i>triage</i>.</li><li>The question this talk asks: how far can we get <b>in silico</b>, and where must the wet lab still decide?</li></ul>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide section-divider">
+<div class="kicker">Part 1</div>
+<h1>The toolkit</h1>
+<p class="lede" style="color:var(--accent-soft);max-width:60ch;">Three tools, three moves: model the antigen, stabilize the immunogen, display it.</p>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide">
+<h3>Tool 1 — model</h3>
+<h1>predict-structure — model the antigen</h1>
+<p class="lede">Six folding engines behind one form: sequence → all-atom structure, complexes, and confidence.</p>
+<ul><li>Fold the antigen; model variants and glycans; co-fold <b>antibody–antigen</b> complexes for epitope mapping.</li><li>Runtime is minutes: crambin end-to-end in <b>1 min 19 s</b> on one H200 (Auto→Boltz).</li><li>The <b>generator</b> that feeds everything downstream.</li></ul>
+<aside class="notes">Runtime metric (publishable). predict-structure is the CEPI-dxkb unified service; six engines incl. ESMFold2 preview. Frame as "model + probe the antigen."</aside>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide">
+<h3>Tool 2 — stabilize</h3>
+<h1>stabiliNNator — the "2P move," automated</h1>
+<p class="lede">A graph neural net that proposes the exact stabilizing edits vaccine designers make by hand.</p>
+<ul><li><b>proliNNator</b> — favorable <b>proline</b> substitution sites (from backbone torsions).</li><li><b>disulfiNNate</b> — favorable <b>disulfide</b> bond sites between cysteine pairs.</li><li>Output: the structure with per-residue probability in the B-factor — paint it in PyMOL. ~5–10 min, GPU optional.</li></ul>
+<div class="callout"><p>2P, HexaPro, RSV DS-Cav1, preF7P — all were proline/disulfide stabilization, done by expert intuition. stabiliNNator is the learned version. <i>(Proposed application — not yet validated as a vaccine tool.)</i></p></div>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide">
+<h3>Tool 3 — display</h3>
+<h1>vaxpipe — display on a self-assembling scaffold</h1>
+<p class="lede">Multivalent display on a symmetric nanoparticle raises antibody titer, breadth, and durability.</p>
+<figure class="fig"><img src="images/vaccine/6p6f.jpeg" alt="Two-component icosahedral nanoparticle (RCSB 6P6F)"><figcaption>Two-component icosahedral nanoparticle (RCSB 6P6F)</figcaption></figure>
+<ul><li>vaxpipe optimizes the <b>interfaces of symmetric complexes</b> (ProteinMPNN + ESM + Rosetta FastDesign).</li><li>Same upstream group as stabiliNNator; a <b>BV-BRC service is in progress</b> (fork being productized).</li><li>⚠ Built on <b>Rosetta</b> — a licensing blocker we have to replace before it ships (see Gaps).</li></ul>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide">
+<h3>The science behind Tool 2</h3>
+<h1>Prefusion stabilization is a real, repeatable recipe</h1>
+<p class="lede">stabiliNNator isn't guessing at an exotic trick — it's automating a decade of proven immunogen engineering.</p>
+<table class="matrix"><thead><tr><th>Antigen</th><th>Stabilizing edits</th><th>Outcome</th></tr></thead><tbody><tr><td>SARS-CoV-2 spike <b>S-2P</b></td><td>2 prolines</td><td>prefusion-locked; first COVID vaccines</td></tr><tr><td>spike <b>HexaPro (6P)</b></td><td>+4 prolines</td><td>~9.8× expression, +5 °C, 2–4× variant neutralization</td></tr><tr><td><b>RSV F</b> (DS-Cav1)</td><td>disulfide + cavity-fill + proline</td><td>prefusion F; licensed RSV vaccines</td></tr><tr><td><b>RSV preF7P</b></td><td>7 prolines</td><td>prefusion F, proline-scanned</td></tr></tbody></table>
+<p><i>Sources: Hsieh et al., Science 2020; PNAS 2022; Nat. Commun. 2025. Note: disulfides helped RSV F / HIV Env but hurt spike — stabilization is target-specific.</i></p>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide section-divider">
+<div class="kicker">Part 2</div>
+<h1>The combined pipeline</h1>
+<p class="lede" style="color:var(--accent-soft);max-width:60ch;">One antigen, end to end.</p>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide">
+<h3>How they combine</h3>
+<h1>Sequence to immunogen</h1>
+<pre><code> BV-BRC genomics        predict-structure         predict-structure (co-fold)
+ pick conserved   ─▶  fold antigen + model   ─▶   map neutralizing epitopes /
+ surface antigen       variants &amp; glycans          antibody–antigen interface
+        │                                                   │
+        ▼                                                   ▼
+ stabiliNNator                    vaxpipe                   predict-structure
+ lock the prefusion   ─▶   display on a symmetric   ─▶   re-fold the design →
+ (proline + disulfide)     self-assembling scaffold      confirm it folds → triage → wet lab</code></pre>
+<p class="lede">predict-structure <b>generates</b>, stabiliNNator <b>engineers</b>, vaxpipe <b>displays</b> — chained by CWL, fed by surveillance.</p>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide">
+<h3>Epitopes</h3>
+<h1>Mapping epitopes — and its honest limit</h1>
+<p class="lede">Co-folding can place an antibody on its antigen; ranking <i>which</i> surface matters is the hard part.</p>
+<ul><li>predict-structure co-folds antibody–antigen complexes → candidate interfaces; conservation flags the durable ones.</li><li>But <b>~90% of B-cell epitopes are conformational</b>, and a benchmark of 9 predictors on 250+ complexes performed <b>near random</b>.</li><li>Structure prediction removes one limit (you now <i>have</i> a structure); the epitope-ranking problem remains.</li></ul>
+<aside class="notes">Brief. Bioinform. 2023 (bbac567). Frame: structure prediction is necessary-not-sufficient for epitope choice.</aside>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide">
+<h3>Orchestration</h3>
+<h1>Wiring it together</h1>
+<p class="lede">The pieces are BV-BRC services; CWL chains them into one reproducible run.</p>
+<ul><li><b>ProteinEngineeringWorkflows</b> (CWL) already chains predict → stabilize.</li><li><b>BV-BRC</b> genomics &amp; surveillance pick the conserved target and track escape variants.</li><li>vaxpipe (display) joins once it's a service and <b>Rosetta-free</b> — the open gap on the critical path.</li></ul>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide section-divider">
+<div class="kicker">Part 3</div>
+<h1>Worked example: SARS-CoV-2 spike</h1>
+<p class="lede" style="color:var(--accent-soft);max-width:60ch;">The textbook case, through the tools.</p>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide">
+<h3>The target</h3>
+<h1>The spike, prefusion</h1>
+<p class="lede">A metastable trimer; the prefusion form (shown) is the vaccine-relevant one — and it's heavily glycan-shielded.</p>
+<figure class="fig"><img src="images/vaccine/6xkl.jpeg" alt="SARS-CoV-2 HexaPro spike, prefusion trimer with glycans (RCSB 6XKL)"><figcaption>SARS-CoV-2 HexaPro spike, prefusion trimer with glycans (RCSB 6XKL)</figcaption></figure>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide">
+<h3>Steps 1–2</h3>
+<h1>Model, then stabilize</h1>
+<div class="two-col"><div class="col"><h4>Model (predict-structure)</h4><ul><li>Fold the spike ectodomain; model the variant of concern; see the glycan positions.</li><li>Minutes on a GPU.</li></ul></div><div class="col"><h4>Stabilize (stabiliNNator)</h4><ul><li>Score every residue for a favorable <b>proline</b>; score cysteine pairs for <b>disulfides</b>.</li><li>The high-probability prolines fall exactly where 2P / HexaPro put them.</li></ul></div></div>
+<div class="callout"><p>This is the punchline: the tool independently proposes the stabilizing edits that produced the real vaccines. <i>(Illustrative; validate in vitro.)</i></p></div>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide">
+<h3>Steps 3–4</h3>
+<h1>Display, then re-validate</h1>
+<div class="two-col"><div class="col"><h4>Display (vaxpipe)</h4><ul><li>Put the stabilized antigen on a symmetric self-assembling scaffold for multivalent presentation.</li><li>A computationally-designed RBD-nanoparticle COVID vaccine is already <b>licensed</b>.</li></ul></div><div class="col"><h4>Re-validate (predict-structure)</h4><ul><li>Re-fold the engineered construct: does it still fold? Confidence high?</li><li>Triage the designs that survive → wet lab.</li></ul></div></div>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide section-divider">
+<div class="kicker">Part 4</div>
+<h1>What it can't do yet</h1>
+<p class="lede" style="color:var(--accent-soft);max-width:60ch;">The honest map.</p>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide">
+<h3>The big gap</h3>
+<h1>Structure is not the immune response</h1>
+<p class="lede">Every tool here reasons about <i>shape</i>. None predicts whether an immunogen elicits <i>neutralizing</i> antibodies.</p>
+<ul><li>No B-/T-cell epitope, MHC-binding, or immunogenicity prediction in the toolkit.</li><li>Conformational-epitope predictors today are <b>near random</b> — the field's open problem.</li><li>In-silico confidence ranks <i>foldability</i>, not <i>protection</i>.</li></ul>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide">
+<h3>More gaps</h3>
+<h1>Dynamics, glycans, affinity, manufacturability</h1>
+<table class="matrix"><thead><tr><th>Gap</th><th>Why it bites for vaccines</th></tr></thead><tbody><tr><td><b>Conformational state / dynamics</b></td><td>vaccines need a <i>specific metastable</i> conformer held stably; engines give one static state, no MD/ΔΔG loop</td></tr><tr><td><b>Glycan shielding</b></td><td>shapes epitope access (spike, HIV Env); only CCD glycans, no shield analysis</td></tr><tr><td><b>Ab–antigen affinity / neutralization</b></td><td>needed to rank designs; affinity heads not validated for antibodies</td></tr><tr><td><b>Manufacturability</b></td><td>will it express, stay soluble, not aggregate? mostly unaddressed</td></tr><tr><td><b>Closed loop</b></td><td>no automated design→build→test feedback</td></tr></tbody></table>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide">
+<h3>The blocker</h3>
+<h1>Rosetta is a licensing blocker we must replace</h1>
+<p class="lede">vaxpipe's design core runs on <b>Rosetta</b> — free for academics, <b>paid license for commercial use</b> — and pulls the <code>rosettacommons/rosetta</code> image.</p>
+<ul><li>For a broadly-deployed, redistributable BV-BRC/CEPI service this is a <b>hard blocker</b>, not cleanup.</li><li>It sits on the <b>critical path</b>: vaxpipe can't ship as a service until the Rosetta core is gone.</li><li>The good news: every other piece (ProteinMPNN, ESM) is already permissively licensed.</li></ul>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide">
+<h3>The fix</h3>
+<h1>Proposed open replacement</h1>
+<p class="lede">A vaxpipe-equivalent with <b>zero Rosetta</b>, from permissively-licensed parts.</p>
+<table class="matrix"><thead><tr><th>Rosetta function</th><th>Open replacement</th></tr></thead><tbody><tr><td>Sequence / interface design</td><td><b>ProteinMPNN</b> (MIT — already in vaxpipe)</td></tr><tr><td>Scaffolding / de-novo</td><td><b>RFdiffusion / RFdiffusion-AA</b></td></tr><tr><td>Relax / minimization</td><td><b>OpenMM</b> or Amber</td></tr><tr><td>Scoring / validation</td><td><b>predict-structure</b> (Boltz/Chai/AF — already in-house)</td></tr></tbody></table>
+<p><i>Proposed; not yet scoped on our side.</i></p>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide section-divider">
+<div class="kicker">Part 5</div>
+<h1>Roadmap &amp; outlook</h1>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide">
+<h3>Roadmap</h3>
+<h1>What to build next</h1>
+<ol><li><b>De-Rosetta vaxpipe</b> — unblock the display service (near-term, concrete).</li><li><b>Immunogenicity layer</b> — wire in epitope / MHC prediction; rank by likely neutralization.</li><li><b>Conformational &amp; glycan analysis</b> — state selection, shield mapping, a stability-validation loop.</li><li><b>Integrate</b> — vaxpipe into ProteinEngineeringWorkflows; one CWL run, sequence → ranked immunogen.</li><li><b>Close the loop</b> — feed assay results back to the designer.</li></ol>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide">
+<h3>Outlook</h3>
+<h1>Beyond viral fusion proteins</h1>
+<p class="lede">The scope here is deliberately narrow — viral fusion proteins, where stabilization is proven. The method should generalize.</p>
+<ul><li>Same pattern (model → stabilize → display) applies to other surface antigens.</li><li>Bacterial antigens, tumor neoantigens, multivalent / mosaic immunogens are plausible extensions.</li><li>Generative design (ProteinMPNN / RFdiffusion; ESM-class "world models") widens what's designable. <i>(Capability claims here are vendor-reported, unverified.)</i></li></ul>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide">
+<h3>Close</h3>
+<h1>We can design a candidate. We can't yet predict it works.</h1>
+<p class="lede">The structure half is solved enough to be useful today; the immune half is the frontier.</p>
+<ul><li><b>Today:</b> model an antigen, propose the stabilizing edits, display it — in silico, in hours.</li><li><b>Not yet:</b> whether it protects. Structure ranks foldability, not immunogenicity.</li><li><b>The ask:</b> replace Rosetta, add the immunogenicity layer, close the loop — and keep the wet lab in charge of the verdict.</li></ul>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide">
+<h3>References</h3>
+<h1>Key references</h1>
+<ul><li>Hsieh et al. <b>Prefusion-stabilized SARS-CoV-2 spikes (HexaPro).</b> <i>Science</i> 2020. doi:10.1126/science.abd0826</li><li><b>6P vs 2P spike immunogen.</b> <i>PNAS</i> 2022. doi:10.1073/pnas.2110105119</li><li><b>Prefusion-stabilized RSV F (preF7P).</b> <i>Nat. Commun.</i> 2025. (s41467-025-63084-z)</li><li><b>Nanoparticle vaccines from AlphaFold2 building blocks.</b> <i>PNAS</i> 2025. doi:10.1073/pnas.2409566122</li><li><b>Multi-epitope scaffolding by deep learning.</b> <i>Nat. Chem. Biol.</i> 2025. (s41589-025-02083-z)</li><li><b>Conformational B-cell epitope prediction — critical review.</b> <i>Brief. Bioinform.</i> 2023. (bbac567)</li></ul>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide">
+<h3>Credits</h3>
+<h1>Acknowledgements</h1>
+<p>Built on the open work of the AlphaFold, ESM, OpenFold, Chai, Boltz, ProteinMPNN, RFdiffusion, and ColabFold teams; the stabiliNNator and vaxpipe authors (Riccabona / IWE-lab); and delivered through BV-BRC and the CEPI-dxkb engineering effort.</p>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+
+<section class="slide section-divider">
+<div class="kicker">Thank you</div>
+<h1>Questions?</h1>
+<p class="lede" style="color:var(--accent-soft);max-width:60ch;">bv-brc.org</p>
+<div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
+</section>
+</div>
+
+<div class="nav">
+  <span class="nav-label">go to</span>
+  <input type="number" id="jump-to" class="jump-to" min="1" placeholder="#" aria-label="Jump to slide number">
+  <button id="prev" aria-label="Previous slide">← Prev</button>
+  <button id="next" aria-label="Next slide">Next →</button>
+  <button id="auto-toggle" aria-label="Toggle auto-advance">▶ Auto</button>
+  <button id="help-btn" aria-label="Help" title="Keyboard shortcuts (?)">?</button>
+</div>
+
+<div id="help-overlay" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+  <div class="panel">
+    <h2>Keyboard shortcuts</h2>
+    <table>
+      <tr><td>← → Space</td><td>Previous / next slide</td></tr>
+      <tr><td>Home / End</td><td>First / last slide</td></tr>
+      <tr><td>(digits) Enter</td><td>Jump to slide N</td></tr>
+      <tr><td>g</td><td>Focus the "go to" input</td></tr>
+      <tr><td>t</td><td>Toggle auto-advance (5 s)</td></tr>
+      <tr><td>T</td><td>Set custom auto-advance interval</td></tr>
+      <tr><td>?</td><td>Show this help</td></tr>
+      <tr><td>Esc</td><td>Close help / cancel jump</td></tr>
+    </table>
+    <div class="close-hint">Press any key to dismiss</div>
+  </div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let i = 0;
+  let timer = null;
+  let intervalMs = 5000;
+  let digitBuffer = '';
+  let digitTimeout = null;
+
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    const active = slides[i];
+    const counter = active.querySelector('.counter');
+    if (counter) counter.textContent = (i + 1) + ' / ' + slides.length;
+    const bar = active.querySelector('.progress > div');
+    if (bar) bar.style.width = (((i + 1) / slides.length) * 100) + '%';
+    history.replaceState(null, '', '#' + (i + 1));
+    const jumpInput = document.getElementById('jump-to');
+    if (jumpInput && document.activeElement !== jumpInput) jumpInput.value = i + 1;
+    // Stop auto-advance at the last slide
+    if (timer && i >= slides.length - 1) stopTimer();
+  }
+
+  function startTimer() {
+    if (timer) return;
+    timer = setInterval(() => {
+      if (i < slides.length - 1) show(i + 1);
+      else stopTimer();
+    }, intervalMs);
+    const btn = document.getElementById('auto-toggle');
+    btn.textContent = '⏸ Stop (' + (intervalMs / 1000) + 's)';
+    btn.classList.add('active');
+  }
+
+  function stopTimer() {
+    if (timer) { clearInterval(timer); timer = null; }
+    const btn = document.getElementById('auto-toggle');
+    btn.textContent = '▶ Auto';
+    btn.classList.remove('active');
+  }
+
+  function toggleTimer() { timer ? stopTimer() : startTimer(); }
+
+  function showHelp() { document.getElementById('help-overlay').classList.add('show'); }
+  function hideHelp() { document.getElementById('help-overlay').classList.remove('show'); }
+
+  function flushDigitBuffer() {
+    if (!digitBuffer) return;
+    const n = parseInt(digitBuffer, 10);
+    if (isFinite(n) && n > 0) show(n - 1);
+    digitBuffer = '';
+    if (digitTimeout) { clearTimeout(digitTimeout); digitTimeout = null; }
+  }
+
+  // Nav buttons
+  document.getElementById('prev').addEventListener('click', () => { stopTimer(); show(i - 1); });
+  document.getElementById('next').addEventListener('click', () => { stopTimer(); show(i + 1); });
+  document.getElementById('auto-toggle').addEventListener('click', toggleTimer);
+  document.getElementById('help-btn').addEventListener('click', showHelp);
+  document.getElementById('help-overlay').addEventListener('click', hideHelp);
+
+  // Jump-to input
+  const jumpInput = document.getElementById('jump-to');
+  jumpInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const n = parseInt(jumpInput.value, 10);
+      if (isFinite(n) && n > 0) { stopTimer(); show(n - 1); jumpInput.blur(); }
+      e.preventDefault();
+    } else if (e.key === 'Escape') {
+      jumpInput.value = i + 1;
+      jumpInput.blur();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    // Don't intercept while typing in the jump-to input
+    if (e.target === jumpInput) return;
+
+    // Help overlay: any key dismisses it
+    const overlay = document.getElementById('help-overlay');
+    if (overlay.classList.contains('show')) { hideHelp(); e.preventDefault(); return; }
+
+    // Digit accumulation for jump-to-slide via keyboard
+    if (/^[0-9]$/.test(e.key)) {
+      digitBuffer += e.key;
+      if (digitTimeout) clearTimeout(digitTimeout);
+      digitTimeout = setTimeout(() => { digitBuffer = ''; }, 1500);
+      e.preventDefault();
+      return;
+    }
+    if (e.key === 'Enter') { flushDigitBuffer(); e.preventDefault(); return; }
+
+    // Navigation
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      stopTimer(); show(i + 1); e.preventDefault();
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      stopTimer(); show(i - 1); e.preventDefault();
+    } else if (e.key === 'Home') { stopTimer(); show(0); }
+    else if (e.key === 'End') { stopTimer(); show(slides.length - 1); }
+    else if (e.key === 't') { toggleTimer(); e.preventDefault(); }
+    else if (e.key === 'T') {
+      const v = prompt('Auto-advance interval in seconds:', String(intervalMs / 1000));
+      const secs = parseFloat(v);
+      if (isFinite(secs) && secs > 0) {
+        intervalMs = Math.round(secs * 1000);
+        if (timer) { stopTimer(); startTimer(); }
+      }
+    }
+    else if (e.key === 'g') { jumpInput.focus(); jumpInput.select(); e.preventDefault(); }
+    else if (e.key === '?') { showHelp(); e.preventDefault(); }
+    else if (e.key === 'Escape') { stopTimer(); digitBuffer = ''; }
+    else { digitBuffer = ''; }
+  });
+
+  // Init from URL hash
+  const initial = parseInt((location.hash || '#1').slice(1), 10);
+  show(isFinite(initial) && initial > 0 ? initial - 1 : 0);
+</script>
+</body>
+</html>

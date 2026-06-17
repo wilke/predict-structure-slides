@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BV-BRC Protein Structure Prediction — slides</title>
+<style>
+  :root{
+    --bg:#fbfaf6; --ink:#1c1c1c; --muted:#5b5b5b; --accent:#b8410f;
+    --accent-soft:#e8d8c4; --rule:#d6cfbf; --code-bg:#f1ece1;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:"Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);line-height:1.5}
+  .wrap{max-width:880px;margin:0 auto;padding:64px 28px 96px}
+  .kicker{font-family:var(--sans);text-transform:uppercase;letter-spacing:.18em;font-size:13px;color:var(--accent);margin-bottom:14px}
+  h1{font-weight:600;font-size:46px;line-height:1.1;letter-spacing:-.01em;margin:0 0 10px}
+  .lede{font-size:21px;color:var(--muted);max-width:60ch;margin:0 0 40px}
+  h2{font-family:var(--sans);text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:var(--accent);margin:44px 0 14px;border-bottom:1px solid var(--rule);padding-bottom:8px}
+  .deck{display:block;text-decoration:none;color:inherit;border:1px solid var(--rule);border-left:3px solid var(--accent);background:#fff;padding:14px 18px;margin:10px 0;transition:background .15s}
+  .deck:hover{background:var(--accent-soft)}
+  .deck .t{font-size:21px;font-weight:600}
+  .deck .d{font-family:var(--sans);font-size:14px;color:var(--muted);margin-top:2px}
+  .row{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--sans);font-size:14px;margin:8px 0 0}
+  .row a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft)}
+  .row a:hover{border-color:var(--accent)}
+  .small{font-family:var(--sans);font-size:12px;color:var(--muted)}
+  footer{margin-top:56px;border-top:1px solid var(--rule);padding-top:16px;font-family:var(--sans);font-size:12px;color:var(--muted)}
+  code{font-family:var(--mono);background:var(--code-bg);padding:1px 5px;border-radius:3px;font-size:.85em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">BV-BRC · Protein Structure Prediction</div>
+  <h1>Talks &amp; decks</h1>
+  <p class="lede">Self-contained slide decks on the BV-BRC Protein Structure Prediction service and on structure tools for vaccine design. Open a deck and use ← / → / Space to navigate (type a number + Enter to jump, <code>?</code> for help).</p>
+
+  <h2>Protein Structure Prediction</h2>
+  <a class="deck" href="predict_structure_seminar.html"><div class="t">Seminar — full <span class="small">(~45 min)</span></div><div class="d">From ribbons to results: the science of folding → the six-engine service → a crambin worked example → choosing &amp; trusting an engine.</div></a>
+  <a class="deck" href="predict_structure_conference.html"><div class="t">Conference cut <span class="small">(~20 min)</span></div><div class="d">The tightened conference-length version.</div></a>
+  <a class="deck" href="predict_structure_lightning.html"><div class="t">Lightning <span class="small">(~10 min)</span></div><div class="d">The spine: problem → service → worked example → caveats.</div></a>
+
+  <h2>Structure tools for vaccine design</h2>
+  <a class="deck" href="vaccine_scientists.html"><div class="t">Scientists — full</div><div class="d">Prefusion stabilization, the model→stabilize→display pipeline, the spike 2P worked example, and the honest gaps.</div></a>
+  <a class="deck" href="vaccine_strategy.html"><div class="t">Strategy / CEPI</div><div class="d">Capability, pipeline, gaps as a roadmap, and the Rosetta-licensing replace-me ask.</div></a>
+  <a class="deck" href="vaccine_short.html"><div class="t">Lightning</div><div class="d">The short cut.</div></a>
+
+  <h2>Listen — podcast &amp; voiceover</h2>
+  <p class="small" style="margin:2px 0 6px">Two-host episode and single-narrator voiceover, each rendered with Kokoro (local) and ElevenLabs.</p>
+  <div class="row"><b style="font-family:var(--serif);font-weight:600">Structure:</b>
+    <a href="audio/dialogue-elevenlabs.m4a">podcast (EL)</a>
+    <a href="audio/dialogue-kokoro.m4a">podcast (Kokoro)</a>
+    <a href="audio/voiceover-elevenlabs.m4a">voiceover (EL)</a>
+    <a href="audio/voiceover-kokoro.m4a">voiceover (Kokoro)</a>
+  </div>
+  <div class="row"><b style="font-family:var(--serif);font-weight:600">Vaccine:</b>
+    <a href="audio/vaccine-dialogue-elevenlabs.m4a">podcast (EL)</a>
+    <a href="audio/vaccine-dialogue-kokoro.m4a">podcast (Kokoro)</a>
+    <a href="audio/vaccine-voiceover-elevenlabs.m4a">voiceover (EL)</a>
+    <a href="audio/vaccine-voiceover-kokoro.m4a">voiceover (Kokoro)</a>
+  </div>
+
+  <footer>
+    Built with a markdown→HTML slide pipeline (design after <code>claude-code-101</code>). Structure images: RCSB PDB. A prediction is a hypothesis, not a measurement.
+  </footer>
+</div>
+</body>
+</html>
