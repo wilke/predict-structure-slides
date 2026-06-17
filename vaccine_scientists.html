@@ -410,15 +410,18 @@
 <section class="slide">
 <h3>How they combine</h3>
 <h1>Sequence to immunogen</h1>
-<pre><code> BV-BRC genomics        predict-structure         predict-structure (co-fold)
- pick conserved   ─▶  fold antigen + model   ─▶   map neutralizing epitopes /
- surface antigen       variants &amp; glycans          antibody–antigen interface
-        │                                                   │
-        ▼                                                   ▼
- stabiliNNator                    vaxpipe                   predict-structure
- lock the prefusion   ─▶   display on a symmetric   ─▶   re-fold the design →
- (proline + disulfide)     self-assembling scaffold      confirm it folds → triage → wet lab</code></pre>
-<p class="lede">predict-structure <b>generates</b>, stabiliNNator <b>engineers</b>, vaxpipe <b>displays</b> — chained by CWL, fed by surveillance.</p>
+<pre><code> BV-BRC genomics        predict-structure          predict-structure (co-fold)
+ pick a conserved  ─▶  fold the antigen +     ─▶   map neutralizing epitopes /
+ surface antigen        model variants/glycans      antibody–antigen interface
+                                                              │
+   ┌──────────────────────────────────────────────────────────┘
+   ▼
+ stabiliNNator        ─▶   vaxpipe               ─▶   predict-structure
+ stabilize the              display on a                re-fold the design →
+ prefusion (Pro + SS)       nanoparticle scaffold       confirm folds → triage → wet lab</code></pre>
+<p class="lede">predict-structure <b>generates</b>, stabiliNNator <b>engineers</b>, vaxpipe <b>displays</b> — chained by Workflow, fed by surveillance.</p>
+<div class="callout"><p>stabiliNNator runs on the <b>predicted structure</b>, so it always follows a predict-structure step — never straight off genomics. Stabilize only what the model is <b>confident</b> about, and <b>in the conformational state you mean to lock</b> (e.g. prefusion).</p></div>
+<aside class="notes">Why structure, not sequence: proliNNator scores proline sites from backbone torsions and disulfiNNate scores cysteine pairs from 3-D geometry — neither is readable from sequence, so stabiliNNator needs coordinates and must follow a predict-structure run. On a *predicted* structure: (1) gate by local pLDDT/PAE — torsions in low-confidence/disordered regions are unreliable; (2) trust proline calls (backbone-torsion-based) more than disulfide calls (side-chain-geometry-sensitive); (3) the deepest risk — you can only stabilize the conformer the prediction produced, so confirm it is the intended (prefusion) state before trusting the edits. This is the conformational-state gap, applied.</aside>
 <div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
 </section>
 
@@ -434,8 +437,8 @@
 <section class="slide">
 <h3>Orchestration</h3>
 <h1>Wiring it together</h1>
-<p class="lede">The pieces are BV-BRC services; CWL chains them into one reproducible run.</p>
-<ul><li><b>ProteinEngineeringWorkflows</b> (CWL) already chains predict → stabilize.</li><li><b>BV-BRC</b> genomics &amp; surveillance pick the conserved target and track escape variants.</li><li>vaxpipe (display) joins once it's a service and <b>Rosetta-free</b> — the open gap on the critical path.</li></ul>
+<p class="lede">The pieces are BV-BRC services; Workflow chains them into one reproducible run.</p>
+<ul><li><b>ProteinEngineeringWorkflows</b> (Workflow) already chains predict → stabilize.</li><li><b>BV-BRC</b> genomics &amp; surveillance pick the conserved target and track escape variants.</li><li>vaxpipe (display) joins once it's a service and <b>Rosetta-free</b> — the open gap on the critical path.</li></ul>
 <div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
 </section>
 
@@ -517,7 +520,7 @@
 <section class="slide">
 <h3>Roadmap</h3>
 <h1>What to build next</h1>
-<ol><li><b>De-Rosetta vaxpipe</b> — unblock the display service (near-term, concrete).</li><li><b>Immunogenicity layer</b> — wire in epitope / MHC prediction; rank by likely neutralization.</li><li><b>Conformational &amp; glycan analysis</b> — state selection, shield mapping, a stability-validation loop.</li><li><b>Integrate</b> — vaxpipe into ProteinEngineeringWorkflows; one CWL run, sequence → ranked immunogen.</li><li><b>Close the loop</b> — feed assay results back to the designer.</li></ol>
+<ol><li><b>De-Rosetta vaxpipe</b> — unblock the display service (near-term, concrete).</li><li><b>Immunogenicity layer</b> — wire in epitope / MHC prediction; rank by likely neutralization.</li><li><b>Conformational &amp; glycan analysis</b> — state selection, shield mapping, a stability-validation loop.</li><li><b>Integrate</b> — vaxpipe into ProteinEngineeringWorkflows; one Workflow run, sequence → ranked immunogen.</li><li><b>Close the loop</b> — feed assay results back to the designer.</li></ol>
 <div class="footer"><span>BV-BRC · Structure tools for vaccine design</span><div class="progress"><div></div></div><span class="counter"></span></div>
 </section>
 
